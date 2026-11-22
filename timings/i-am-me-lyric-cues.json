@@ -1,0 +1,238 @@
+{
+  "format": "songbridge-lyric-cues-v1",
+  "title": "I Am Me",
+  "subtitle": "A little belonging. A voice of your own. A way to begin.",
+  "audioFileName": "i-am-me.mp3",
+  "cues": [
+    {
+      "section": "Chorus",
+      "text": "I am me,",
+      "time": 4.4
+    },
+    {
+      "section": "Chorus",
+      "text": "I belong.",
+      "time": 6.573
+    },
+    {
+      "section": "Chorus",
+      "text": "I have a voice,",
+      "time": 9.162
+    },
+    {
+      "section": "Chorus",
+      "text": "I am strong.",
+      "time": 11.701
+    },
+    {
+      "section": "Chorus",
+      "text": "I can try,",
+      "time": 14.221
+    },
+    {
+      "section": "Chorus",
+      "text": "I can grow,",
+      "time": 16.954
+    },
+    {
+      "section": "Chorus",
+      "text": "I am learning",
+      "time": 19.446
+    },
+    {
+      "section": "Chorus",
+      "text": "who I am.",
+      "time": 20.866
+    },
+    {
+      "section": "Verse 1",
+      "text": "Some days I feel quiet,",
+      "time": 24.813
+    },
+    {
+      "section": "Verse 1",
+      "text": "some days I feel loud,",
+      "time": 26.886
+    },
+    {
+      "section": "Verse 1",
+      "text": "some days I feel unsure,",
+      "time": 29.431
+    },
+    {
+      "section": "Verse 1",
+      "text": "some days I feel proud.",
+      "time": 31.899
+    },
+    {
+      "section": "Verse 1",
+      "text": "All of me is welcome,",
+      "time": 34.718
+    },
+    {
+      "section": "Verse 1",
+      "text": "every part I bring,",
+      "time": 37.273
+    },
+    {
+      "section": "Verse 1",
+      "text": "I don’t have to hide it,",
+      "time": 39.472
+    },
+    {
+      "section": "Verse 1",
+      "text": "I can be seen.",
+      "time": 42.391
+    },
+    {
+      "section": "Chorus",
+      "text": "I am me,",
+      "time": 44.517
+    },
+    {
+      "section": "Chorus",
+      "text": "I belong.",
+      "time": 46.654
+    },
+    {
+      "section": "Chorus",
+      "text": "I have a voice,",
+      "time": 49.163
+    },
+    {
+      "section": "Chorus",
+      "text": "I am strong.",
+      "time": 51.667
+    },
+    {
+      "section": "Chorus",
+      "text": "I can try,",
+      "time": 54.43
+    },
+    {
+      "section": "Chorus",
+      "text": "I can grow,",
+      "time": 56.874
+    },
+    {
+      "section": "Chorus",
+      "text": "I am learning",
+      "time": 59.354
+    },
+    {
+      "section": "Chorus",
+      "text": "who I am.",
+      "time": 61.032
+    },
+    {
+      "section": "Verse 2",
+      "text": "My voice doesn’t have to",
+      "time": 64.492
+    },
+    {
+      "section": "Verse 2",
+      "text": "sound like someone else,",
+      "time": 66.896
+    },
+    {
+      "section": "Verse 2",
+      "text": "I can speak in my way,",
+      "time": 69.145
+    },
+    {
+      "section": "Verse 2",
+      "text": "I can be myself.",
+      "time": 72.18
+    },
+    {
+      "section": "Verse 2",
+      "text": "Every word I’m finding,",
+      "time": 74.716
+    },
+    {
+      "section": "Verse 2",
+      "text": "every step I take,",
+      "time": 77.093
+    },
+    {
+      "section": "Verse 2",
+      "text": "is part of my story,",
+      "time": 79.058
+    },
+    {
+      "section": "Verse 2",
+      "text": "part of what I make.",
+      "time": 82.35
+    },
+    {
+      "section": "Bridge",
+      "text": "Some voices come fast,",
+      "time": 84.216
+    },
+    {
+      "section": "Bridge",
+      "text": "some voices take time.",
+      "time": 86.999
+    },
+    {
+      "section": "Bridge",
+      "text": "Some voices are quiet,",
+      "time": 89.296
+    },
+    {
+      "section": "Bridge",
+      "text": "and still they shine.",
+      "time": 92.081
+    },
+    {
+      "section": "Final Chorus",
+      "text": "I am me,",
+      "time": 96.814
+    },
+    {
+      "section": "Final Chorus",
+      "text": "I belong.",
+      "time": 99.064
+    },
+    {
+      "section": "Final Chorus",
+      "text": "I have a voice,",
+      "time": 101.418
+    },
+    {
+      "section": "Final Chorus",
+      "text": "I am strong.",
+      "time": 103.98
+    },
+    {
+      "section": "Final Chorus",
+      "text": "Side by side,",
+      "time": 106.269
+    },
+    {
+      "section": "Final Chorus",
+      "text": "we all show,",
+      "time": 108.4
+    },
+    {
+      "section": "Final Chorus",
+      "text": "we are learning",
+      "time": 111.72
+    },
+    {
+      "section": "Final Chorus",
+      "text": "who we are.",
+      "time": 113.514
+    },
+    {
+      "section": "Outro",
+      "text": "Just like this…",
+      "time": 118.069
+    },
+    {
+      "section": "Outro",
+      "text": "I begin.",
+      "time": 122.34
+    }
+  ]
+}
