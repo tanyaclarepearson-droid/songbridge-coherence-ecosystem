@@ -19,7 +19,7 @@
     } catch (_) { return []; }
   }
   playlists = readPlaylists();
-  let ids = [], index = -1, repeat = 'off', generation = 0, error = '', started = false;
+  let ids = [], index = -1, repeat = 'off', generation = 0, error = '', started = false, workspaceDraftName;
   try {
     const saved = JSON.parse(localStorage.getItem(key) || 'null');
     if (saved && Array.isArray(saved.ids)) {
@@ -27,6 +27,7 @@
       index = ids.length ? Math.max(0, Math.min(ids.length - 1, Math.trunc(Number(saved.index)) || 0)) : -1;
       if (['off', 'all', 'one'].includes(saved.repeat)) repeat = saved.repeat;
       if (playlists.some(item => item.id === saved.playlistId)) playlistId = saved.playlistId;
+      if (typeof saved.workspaceDraftName === 'string' && saved.workspaceDraftName.length <= 60) workspaceDraftName = saved.workspaceDraftName;
     }
   } catch (_) {}
 
@@ -98,7 +99,7 @@
   const search = dialog.querySelector('.sb-playlist-search input');
   const deleteConfirm = dialog.querySelector('.sb-playlist-confirm');
   const namedList = () => playlists.find(item => item.id === playlistId);
-  nameInput.value = namedList()?.name || '';
+  nameInput.value = workspaceDraftName !== undefined ? workspaceDraftName : namedList()?.name || '';
   let returnFocus = opener;
 
   function currentPicks() {
@@ -394,6 +395,12 @@
   const grid = document.getElementById('songGrid');
   if (grid) new MutationObserver(updateSources).observe(grid, { childList: true });
   window.addEventListener('storage', event => { if (event.key === 'songbridge-picks') updateSources(); });
-  window.SongBridgeQueue = { audio, open, previous, next, state };
+  function exportWorkspace() {
+    return {
+      playlists: {version: 1, lists: playlists.map(item => ({id: item.id, name: item.name, ids: [...item.ids], repeat: item.repeat}))},
+      queue: {ids: [...ids], index, repeat, playlistId, workspaceDraftName: nameInput.value}
+    };
+  }
+  window.SongBridgeQueue = { audio, open, previous, next, state, exportWorkspace };
   buildCatalog(); prepare(); renderRows(); updateSources(); setTab('choose');
 })();

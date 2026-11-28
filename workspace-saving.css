@@ -1,0 +1,6 @@
+/* Keep account saving clear of the existing mobile listening controls. */
+@media (max-width: 800px) {
+  body:has(.sb-mini:not([hidden])) #cw-work-open {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}

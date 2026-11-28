@@ -1,0 +1,12 @@
+/cw-work/boot.mjs
+  Content-Type: text/javascript; charset=utf-8
+/cw-work/registry.mjs
+  Content-Type: text/javascript; charset=utf-8
+/cw-work/adapters/*
+  Content-Type: text/javascript; charset=utf-8
+/cw-work/client/work-backup.mjs
+  Content-Type: text/javascript; charset=utf-8
+/cw-work/client/work-client.mjs
+  Content-Type: text/javascript; charset=utf-8
+/cw-work/client/work-ui.mjs
+  Content-Type: text/javascript; charset=utf-8

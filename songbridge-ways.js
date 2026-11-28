@@ -20,6 +20,29 @@
     const field = world.querySelector('#ways-reflection');
     if (field && current) drafts.set(current, field.value);
   }
+  const workspaceReflectionKey = 'songbridge-ways-reflections-v1';
+  const reflectionPages = new Set(['on-the-way','in-the-classroom','with-your-team','in-community','deeper-inquiry']);
+  let workspaceReflectionError = '';
+  function hydrateWorkspaceReflections() {
+    let raw, restored;
+    try {
+      raw = localStorage.getItem(workspaceReflectionKey);
+      if (raw === null) return;
+      restored = JSON.parse(raw);
+      if (!restored || Object.keys(restored).length !== 3 || restored.format !== 'songbridge-ways-reflections' || restored.version !== 1 || !restored.reflections || Array.isArray(restored.reflections) || typeof restored.reflections !== 'object') throw Error('Invalid reflection snapshot.');
+      for (const [page,text] of Object.entries(restored.reflections)) if (!reflectionPages.has(page) || typeof text !== 'string' || text.length > 2000000) throw Error('Invalid reflection page.');
+    } catch (_) {workspaceReflectionError='The saved Ways reflections could not be opened. Their recovery snapshot was left untouched. Recover it before saving another workspace.';notify(workspaceReflectionError);return;}
+    for (const [page,text] of Object.entries(restored.reflections)) drafts.set(page,text);
+    try {if (localStorage.getItem(workspaceReflectionKey) === raw) localStorage.removeItem(workspaceReflectionKey);}
+    catch (_) {notify('Your restored reflections are open. Their temporary recovery snapshot could not be cleared from this browser.');}
+  }
+  function exportWorkspace() {
+    if (workspaceReflectionError) throw Error(workspaceReflectionError);
+    rememberReflection();
+    return {format:'songbridge-ways-reflections',version:1,reflections:Object.fromEntries(drafts)};
+  }
+  hydrateWorkspaceReflections();
+  window.SongBridgeWays = Object.freeze({exportWorkspace});
   function scrollToTarget(selector, smooth = true) {
     const el = document.querySelector(selector);
     if (el) el.scrollIntoView({behavior:smooth ? motion() : 'instant',block:'start'});
@@ -67,7 +90,7 @@
     const field = world.querySelector('#ways-reflection');
     if (field) field.value = drafts.get(key) || '';
     world.querySelectorAll('.response .small').forEach(p => {
-      if (/words stay/i.test(p.textContent)) p.textContent = 'Your words stay as you explore this tab. Download them to keep a copy. Nothing is submitted.';
+      if (/words stay/i.test(p.textContent)) p.textContent = 'Your words stay as you explore this tab. Download them, or use Save & open to keep this workspace with your account.';
     });
     updatePicks();
   }
