@@ -16,8 +16,12 @@ function cueIndexAt(cues,time){let found=-1;for(let i=0;i<cues.length;i++)if(cue
  const q=s=>stage.querySelector(s);
  function status(text){q('#projectionStatus').textContent=text;}
  function showLines(){viewport.replaceChildren();cues.forEach((c,i)=>{const line=document.createElement('p');line.className='projection-line';line.textContent=c.text;line.dataset.line=i;viewport.append(line)});current=-1;}
- function focusLine(i){if(i===current)return;current=i;viewport.querySelectorAll('p').forEach((p,n)=>p.classList.toggle('current',n===i));const line=viewport.children[i];if(line)viewport.scrollTo({top:Math.max(0,line.offsetTop-viewport.offsetTop-viewport.clientHeight*.32),behavior:'auto'});}
- function follow(){if(auto)focusLine(cueIndexAt(cues,audio.currentTime));}
+ function resetLyrics(){current=-1;viewport.querySelectorAll('p').forEach(p=>p.classList.remove('current'));viewport.scrollTo({top:0,behavior:'auto'});}
+ function focusLine(i){if(i<0){resetLyrics();return;}if(i===current)return;current=i;viewport.querySelectorAll('p').forEach((p,n)=>p.classList.toggle('current',n===i));const line=viewport.children[i];if(line)viewport.scrollTo({top:Math.max(0,line.offsetTop-viewport.offsetTop-viewport.clientHeight*.32),behavior:'auto'});}
+ function follow(){if(auto&&cues.some(c=>c.time!==null))focusLine(cueIndexAt(cues,audio.currentTime));}
+ function syncAfterSeek(){if(audio.currentTime===0)resetLyrics();follow();}
+ // Restart must also work when the recording is already at 0:00.
+ stage.addEventListener('click',e=>{if(e.target.closest('.sb-restart')){resetLyrics();follow();}});
  function setCues(next){cues=next;showLines();const timed=cues.filter(c=>c.time!==null).length;status(timed?`${timed} of ${cues.length} phrases timed. Follow audio advances at each cue.`:'Manual display · Use Previous / Next or scroll the lyrics.');follow();}
  async function open(id,trigger){
   const ticket=++session;song=SONGS.find(s=>s.id===id);if(!song)return;returnFocus=trigger;auto=true;
@@ -32,7 +36,7 @@ function cueIndexAt(cues,time){let found=-1;for(let i=0;i<cues.length;i++)if(cue
   function move(delta){auto=false;q('#projectionFollow').checked=false;focusLine(Math.max(0,Math.min(cues.length-1,current+delta)));}
   q('#projectionPrev').onclick=()=>move(-1);q('#projectionNext').onclick=()=>move(1);
   stage.onkeydown=e=>{if(/INPUT|AUDIO|BUTTON|SUMMARY/.test(e.target.tagName))return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();move(-1)}};
-  audio.addEventListener('timeupdate',follow);audio.addEventListener('seeking',follow);
+  audio.addEventListener('timeupdate',follow);audio.addEventListener('seeking',syncAfterSeek);audio.addEventListener('seeked',syncAfterSeek);
   audio.addEventListener('error',()=>status('The recording could not load. Check its path or choose an audio file.'));
   q('#projectionFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const key=`${id}:${v}`,old=recordings.get(key);audio.pause();if(old)URL.revokeObjectURL(old.url);const r={url:URL.createObjectURL(f),name:f.name};recordings.set(key,r);audio.src=r.url;audio.hidden=false;status('Recording ready for this visit.');};
   q('#projectionCues').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const next=validateCueMap(JSON.parse(await f.text()));if(ticket!==session)return;cache.set(id,next);setCues(next)}catch(err){if(ticket===session)status(err.message)}};
